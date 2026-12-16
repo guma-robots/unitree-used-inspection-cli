@@ -8,18 +8,33 @@
 
 > **English** | [简体中文](README_zh.md)
 
-**Zero-dependency Python CLI for validating pre-owned Unitree & embodied robots (`G1`, `H2-X`, `R1`, `Go2`, `As2`, `B2`, and multi-brand fleets) against the 7-dimension, 48-point hardware, BMS battery, cloud-unbinding, SDK2 tier, and 30-minute burn-in acceptance standard (`NJ-01` to `NJ-48`).**
+**Zero-dependency Python CLI for validating pre-owned Unitree & embodied robots (`G1`, `H2-X`, `R1`, `Go2`, `As2`, `B2`) against the 7-dimension, 48-point hardware, BMS battery, cloud-unbinding, SDK2 tier, and 30-minute burn-in acceptance standard (`NJ-01` to `NJ-48`).**
+
+> **⚡ 1-Line 30-Second Quickstart**: `pip install git+https://github.com/guma-robots/unitree-used-inspection-cli.git && unitree-used-inspect list-checks --weight veto`  
+> **⭐ Star this repo** if it helped you check a used G1/Go2/B2 before buying · **💬 [Inspection Q&A](https://github.com/guma-robots/unitree-used-inspection-cli/discussions)** · **🧮 [Live TCO & 48-Pt Calculator (`HF Space`)](https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator)** · **📦 [Hardware Quote (`EXW/FOB/DDP`)](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-used-inspection-cli)**
+
+![Unitree Used Inspection Terminal Output](docs/terminal_preview.svg)
+
+```mermaid
+flowchart LR
+    A[48-Pt JSON Input] --> B[Veto Gate Screener]
+    B --> C[BMS SOH & Cell Delta]
+    B --> D[Cloud Unbind & SDK2 Tier]
+    B --> E[30-Min Burn-In Checks]
+    C & D & E --> F[JSON / Markdown / HTML5 Report]
+```
 
 ![Unitree Used Inspection Pipeline](docs/pipeline.svg)
 
 ---
 
-## Live Ecosystem & Valuation References
+## Live References & Companion Tools
 
-- **Official 48-Point Video & Nameplate Standard**: [JiFuBao (`robotandpet.com/en/guides/48-point-video-inspection.html`)](https://robotandpet.com/en/guides/48-point-video-inspection.html) · [Live Valuation Marketplace](https://robotandpet.com/)
-- **Open Hugging Face Benchmark Dataset**: [`zbr/used-embodied-robot-valuation-48pt-bench`](https://huggingface.co/datasets/zbr/used-embodied-robot-valuation-48pt-bench) (212-model valuation bands + full `NJ-01..NJ-48` schema)
-- **2026 Buyer & Engineering Answer Hub**: [GUMA Robots Guides (`lllrobots.com/en/guides/`)](https://www.lllrobots.com/en/guides/) · [2026 TCO & Buy-vs-Rent Calculator (`goomrobot.com`)](https://goomrobot.com/)
-- **Companion Open-Source Tools**: [`humanoid-daq-audit`](https://github.com/guma-robots/humanoid-daq-audit) (Episode telemetry QA) · [`awesome-unitree-robotics`](https://github.com/guma-robots/awesome-unitree-robotics) (`v1.1.0` Index)
+- **Interactive Browser Calculator (Zero Login)**: [`zbr/unitree-used-tco-48pt-calculator` on Hugging Face Spaces](https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator) (used vs new price bands + 48-pt self-check)
+- **Official 48-Point Video & Nameplate Standard**: [JiFuBao (`robotandpet.com/en/guides/48-point-video-inspection.html`)](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-used-inspection-cli) · [Live Valuation Marketplace](https://robotandpet.com/?utm_source=github&utm_medium=readme&utm_campaign=unitree-used-inspection-cli)
+- **Open Hugging Face Dataset**: [`zbr/used-embodied-robot-valuation-48pt-bench`](https://huggingface.co/datasets/zbr/used-embodied-robot-valuation-48pt-bench) (212-model valuation bands + full `NJ-01..NJ-48` schema)
+- **2026 Buyer & Engineering Guides**: [GUMA Robots Guides (`lllrobots.com/en/guides/`)](https://www.lllrobots.com/en/guides/?utm_source=github&utm_medium=readme&utm_campaign=unitree-used-inspection-cli) · [Hardware Quote (`EXW/FOB/DDP`)](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-used-inspection-cli) · [2026 TCO Calculator (`goomrobot.com`)](https://goomrobot.com/?utm_source=github&utm_medium=readme&utm_campaign=unitree-used-inspection-cli)
+- **Companion CLI Tools**: [`unitree-cyclonedds-doctor`](https://github.com/guma-robots/unitree-cyclonedds-doctor) (10s ROS 2 / CycloneDDS doctor) · [`humanoid-daq-audit`](https://github.com/guma-robots/humanoid-daq-audit) (Episode QA) · [`awesome-unitree-robotics`](https://github.com/guma-robots/awesome-unitree-robotics) (`v1.1.0` Index)
 
 ---
 

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="316" viewBox="0 0 980 316">
+  <rect width="980" height="316" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <rect width="980" height="36" rx="12" fill="#1E293B"/>
+  <rect y="24" width="980" height="12" fill="#1E293B"/>
+  <circle cx="22" cy="18" r="6" fill="#EF4444"/>
+  <circle cx="42" cy="18" r="6" fill="#F59E0B"/>
+  <circle cx="62" cy="18" r="6" fill="#10B981"/>
+  <text x="490" y="22" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#94A3B8">unitree-used-inspection-cli v1.0.0 — 48-Pt Audit Output</text>
+  <text x="20" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#38BDF8">$ unitree-used-inspection audit examples/sample_g1_edu_pass.json</text>
+  <text x="20" y="86" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#34D399">48-Pt Audit [G1-EDU-PASS-001 | Unitree G1 EDU]: verdict=PASS grade=S score=100/100 coverage=48/48 findings=0</text>
+  <text x="20" y="106" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#E2E8F0"></text>
+  <text x="20" y="126" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#38BDF8">$ unitree-used-inspection audit examples/sample_go2_fail_locked.json</text>
+  <text x="20" y="146" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#F87171">48-Pt Audit [GO2-LOCKED-FAIL-002 | Unitree Go2 PRO]: verdict=REJECT grade=REJECT score=55/100 coverage=48/48 findings=...</text>
+  <text x="20" y="166" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#F87171">  - [VETO] NJ-33 (battery): NJ-33 (Per-cell voltage delta balance) FAILED (Max cell delta &lt;= 50 mV under full and low ...</text>
+  <text x="20" y="186" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#F87171">  - [VETO] NJ-37 (ownership_sdk): NJ-37 (Official cloud/app unbinding verified) FAILED (Clean re-bind test succeeds; z...</text>
+  <text x="20" y="206" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#F87171">  - [VETO] NJ-36 (ownership_sdk): Real-machine nameplate + handwritten date video verification failed or missing</text>
+  <text x="20" y="226" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#F87171">  - [VETO] NJ-37 (ownership_sdk): Official app/cloud binding not cleared (activation/rental lock risk)</text>
+  <text x="20" y="246" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#F87171">  - [VETO] NJ-39 (ownership_sdk): SDK2 tier mismatch: declared=&#x27;edu_open&#x27; vs observed=&#x27;basic_only&#x27;</text>
+  <text x="20" y="266" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#F87171">  - [VETO] NJ-32 (battery): BMS SOH 66.5% &lt; 70.0% minimum threshold (battery swap required)</text>
+  <text x="20" y="286" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#F87171">  - [VETO] NJ-33 (battery): Battery cell delta 84.0 mV &gt; 50.0 mV threshold</text>
+</svg>
