@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitree-used-inspection-cli"
+version = "1.0.0"
+description = "Zero-dependency 48-point pre-owned Unitree & embodied robot hardware inspection validator and JSON/Markdown/HTML5 report CLI (NJ-01..NJ-48)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"},
+]
+keywords = [
+  "unitree",
+  "unitree-g1",
+  "unitree-go2",
+  "unitree-b2",
+  "humanoid-robotics",
+  "quadruped-robot",
+  "hardware-inspection",
+  "embodied-ai",
+  "sdk2",
+  "bms",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+unitree-used-inspect = "unitree_used_inspection.cli:main"
+
+[project.urls]
+Homepage = "https://robotandpet.com/en/guides/48-point-video-inspection.html"
+Repository = "https://github.com/guma-robots/unitree-used-inspection-cli"
+Dataset = "https://huggingface.co/datasets/zbr/used-embodied-robot-valuation-48pt-bench"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

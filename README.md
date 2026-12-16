@@ -1,0 +1,96 @@
+# Unitree Used Inspection CLI (`NJ-01..NJ-48`)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-0D9488?style=flat-square)](#installation)
+[![Tests](https://img.shields.io/badge/Tests-7_Passing_(pytest)-10B981?style=flat-square)](tests/test_inspection_cli.py)
+[![48-Pt Standard](https://img.shields.io/badge/Protocol-NJ--01_to_NJ--48-0F172A?style=flat-square)](https://robotandpet.com/en/guides/48-point-video-inspection.html)
+[![HF Benchmark](https://img.shields.io/badge/Hugging_Face-48--Pt_Valuation_Bench-F59E0B?style=flat-square)](https://huggingface.co/datasets/zbr/used-embodied-robot-valuation-48pt-bench)
+
+> **English** | [简体中文](README_zh.md)
+
+**Zero-dependency Python CLI for validating pre-owned Unitree & embodied robots (`G1`, `H2-X`, `R1`, `Go2`, `As2`, `B2`, and multi-brand fleets) against the 7-dimension, 48-point hardware, BMS battery, cloud-unbinding, SDK2 tier, and 30-minute burn-in acceptance standard (`NJ-01` to `NJ-48`).**
+
+![Unitree Used Inspection Pipeline](docs/pipeline.svg)
+
+---
+
+## Live Ecosystem & Valuation References
+
+- **Official 48-Point Video & Nameplate Standard**: [JiFuBao (`robotandpet.com/en/guides/48-point-video-inspection.html`)](https://robotandpet.com/en/guides/48-point-video-inspection.html) · [Live Valuation Marketplace](https://robotandpet.com/)
+- **Open Hugging Face Benchmark Dataset**: [`zbr/used-embodied-robot-valuation-48pt-bench`](https://huggingface.co/datasets/zbr/used-embodied-robot-valuation-48pt-bench) (212-model valuation bands + full `NJ-01..NJ-48` schema)
+- **2026 Buyer & Engineering Answer Hub**: [GUMA Robots Guides (`lllrobots.com/en/guides/`)](https://www.lllrobots.com/en/guides/) · [2026 TCO & Buy-vs-Rent Calculator (`goomrobot.com`)](https://goomrobot.com/)
+- **Companion Open-Source Tools**: [`humanoid-daq-audit`](https://github.com/guma-robots/humanoid-daq-audit) (Episode telemetry QA) · [`awesome-unitree-robotics`](https://github.com/guma-robots/awesome-unitree-robotics) (`v1.1.0` Index)
+
+---
+
+## Installation
+
+Requires **Python 3.10+ only (zero third-party dependencies)**:
+
+```bash
+git clone https://github.com/guma-robots/unitree-used-inspection-cli.git
+cd unitree-used-inspection-cli
+pip install -e .
+```
+
+---
+
+## Quickstart
+
+### 1. List all 48 checkpoints (`NJ-01..NJ-48`) or filter 18 veto gates
+
+```bash
+unitree-used-inspect list-checks
+unitree-used-inspect list-checks --weight veto
+```
+
+### 2. Generate a blank 48-point inspection template or audit the bundled examples
+
+```bash
+unitree-used-inspect init-template --model "Unitree G1 EDU" --unit-id G1-LAB-01 --out ./g1_check.json
+
+unitree-used-inspect audit examples/sample_g1_edu_pass.json \
+  --json ./pass_report.json \
+  --md ./pass_report.md \
+  --html ./pass_report.html
+
+# Enforce fail-closed CI / procurement gating (exits 2 on REJECT)
+unitree-used-inspect audit examples/sample_go2_fail_locked.json --strict
+```
+
+Example output on `examples/sample_go2_fail_locked.json`:
+
+```text
+48-Pt Audit [GO2-LOCKED-FAIL-002 | Unitree Go2 PRO]: verdict=REJECT grade=REJECT score=55/100 coverage=48/48 findings=7
+  - [VETO] NJ-33 (battery): NJ-33 (Per-cell voltage delta balance) FAILED (Max cell delta <= 50 mV under full and low charge states)
+  - [VETO] NJ-37 (ownership_sdk): NJ-37 (Official cloud/app unbinding verified) FAILED (Clean re-bind test succeeds; zero activation/rental/enterprise locks)
+  - [VETO] NJ-36 (ownership_sdk): Real-machine nameplate + handwritten date video verification failed or missing
+  - [VETO] NJ-37 (ownership_sdk): Official app/cloud binding not cleared (activation/rental lock risk)
+  - [VETO] NJ-39 (ownership_sdk): SDK2 tier mismatch: declared='edu_open' vs observed='basic_only'
+  - [VETO] NJ-32 (battery): BMS SOH 66.5% < 70.0% minimum threshold (battery swap required)
+  - [VETO] NJ-33 (battery): Battery cell delta 84.0 mV > 50.0 mV threshold
+```
+
+---
+
+## What the 7 Dimensions Cover (`NJ-01`..`NJ-48`)
+
+| Dimension | Codes | Key Veto Gates & Quantitative Bounds |
+|---|---|---|
+| **1. Exterior & Structural** | `NJ-01`..`NJ-07` | Frame symmetry `<= 2.0 mm`, zero tamper/stripped fasteners |
+| **2. Actuators & Powertrain** | `NJ-08`..`NJ-15` | 100% CAN/EtherCAT joints online, brake hold, `<= 15%` symmetric current delta, zero-offset `<= +-1.0 deg` |
+| **3. Compute & Comms** | `NJ-16`..`NJ-22` | Orin/CPU trim parity (`AIR`/`PRO`/`EDU`), zero liquid/bodge wires, wired + remote E-stop cutoff |
+| **4. LiDAR, RGB-D & Sensors** | `NJ-23`..`NJ-29` | 360-deg LiDAR point cloud, IMU 60 s bias stability, RGB-D `<= +-2%`, optional gripper/hand checks |
+| **5. BMS Battery & Charging** | `NJ-30`..`NJ-35` | `SOH >= 85%` (`< 70%` veto), cell voltage delta `<= 50 mV`, smooth 15-min loaded discharge |
+| **6. Ownership & SDK2 Tier** | `NJ-36`..`NJ-41` | 3-way SN parity + date-paper video, official cloud unbind, live DDS/SDK2 tier check, error-log review |
+| **7. Dynamic & 30-Min Burn-In** | `NJ-42`..`NJ-48` | 5x stand-sit cycle, 30-min full-load burn-in, seller data wipe + tamper-seal QR |
+
+---
+
+## Safety & Disclaimer
+
+Before running dynamic tests (`NJ-42`..`NJ-47`) on pre-owned humanoid units (`G1`, `H1`, `H2`, `R1`), always suspend the robot from a load-rated overhead gantry, verify the wired hardware E-stop (`NJ-20`), and clear residual seller Wi-Fi/map/biometric data (`NJ-48`).
+
+## License
+
+Released under the [MIT License](LICENSE). Maintained by [GUMA Robots Engineering](https://github.com/guma-robots).
