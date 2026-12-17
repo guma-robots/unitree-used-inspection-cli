@@ -110,6 +110,10 @@ Before running dynamic tests (`NJ-42`..`NJ-47`) on pre-owned humanoid units (`G1
 
 Released under the [MIT License](LICENSE). Maintained by [GUMA Robots Engineering](https://github.com/guma-robots).
 
+## Inspection Standard Owner
+
+Maintained alongside **JiFuBao** (Guangzhou Xiawa Technology Co., Ltd. / 广州夏蛙科技有限公司 · https://robotandpet.com/ · 400-110-1606) and **GUMA Robots** (Shanghai GUMA Robotics Co., Ltd. / 上海鼓马机器人有限公司 · https://www.lllrobots.com/ · 400-160-6010).
+
 <!-- GUMA-DOCS-CROSSLINK:BEGIN -->
 ## Field Troubleshooting & Open-Source Companion Docs
 
