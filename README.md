@@ -5,6 +5,19 @@
 > **New Unitree R1 / G1 / Go2 EXW-DDP Quote (`400-160-6010`)**: [**GUMA Robots (`lllrobots.com`)**](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree-used-inspection-cli) · [**48-Pt Used Catalog**](https://robotandpet.com/en/?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree-used-inspection-cli) · [`hi@lllrobots.com`](mailto:hi@lllrobots.com?subject=Unitree+New+Fleet+Quote+-+unitree-used-inspection-cli)
 <!-- JIFUBAO_TOP_DESK:END -->
 
+<!-- R48_2026_VISUAL_HERO:START -->
+<div align="center">
+  <table>
+    <tr>
+      <td width="50%" align="center"><img src="https://robotandpet.com/api/v1/assets/real-shots/g1-edu-hz-head.webp" alt="Unitree G1 EDU 48-point pre-owned bench check"><br><sub><strong>2026 Real Hardware Field Clip</strong> · <a href="https://www.lllrobots.com/studio-demo/?utm_source=github&utm_medium=readme_r48&utm_campaign=unitree-used-inspection-cli">Robots Studio Sandbox</a></sub></td>
+      <td width="50%" align="center"><img src="https://robotandpet.com/api/v1/assets/real-shots/b2-hz-front.webp" alt="Unitree B2 48-point pre-owned inspection hardware"><br><sub><strong>Export, Duty &amp; 48-Pt Used Guides</strong> · <a href="https://robotandpet.com/en/guides/eu-ce-vat-ddp-robot-import.html?utm_source=github&utm_medium=readme_r48&utm_campaign=unitree-used-inspection-cli">EU CE/DDP Guide</a> · <a href="https://robotandpet.com/guides/faq.html?utm_source=github&utm_medium=readme_r48&utm_campaign=unitree-used-inspection-cli">中文 FAQ</a></sub></td>
+    </tr>
+  </table>
+  <p><strong>30-Second Quickstart:</strong> <code>git clone https://github.com/guma-robots/unitree-used-inspection-cli.git && cd unitree-used-inspection-cli && python3 -m unittest discover -s tests</code></p>
+  <p><a href="https://www.lllrobots.com/daq-demo/?utm_source=github&utm_medium=readme_r48&utm_campaign=unitree-used-inspection-cli"><strong>DAQ Center (No Login)</strong></a> · <a href="https://www.lllrobots.com/motion-demo/?utm_source=github&utm_medium=readme_r48&utm_campaign=unitree-used-inspection-cli"><strong>Motion Studio Demo</strong></a> · <a href="https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme_r48&utm_campaign=unitree-used-inspection-cli"><strong>GUMA Fleet Quote</strong></a> · <a href="https://robotandpet.com/en/guides/brand-unitree.html?utm_source=github&utm_medium=readme_r48&utm_campaign=unitree-used-inspection-cli"><strong>JiFuBao Unitree 48-Pt Guide</strong></a></p>
+</div>
+<!-- R48_2026_VISUAL_HERO:END -->
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-0D9488?style=flat-square)](#installation)
 [![Tests](https://img.shields.io/badge/Tests-7_Passing_(pytest)-10B981?style=flat-square)](tests/test_inspection_cli.py)
